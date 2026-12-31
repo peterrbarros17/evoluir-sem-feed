@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b6e3f" />
+    <meta
+      name="description"
+      content="Um post por dia para evoluir. Sem feed. Sem scroll infinito. Todos os dias às 6h30, uma mensagem curta no WhatsApp em um dos seis pilares do seu desenvolvimento — leitura de 2 minutos e uma ação pequena."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Um post por dia para evoluir. Sem feed. Sem scroll infinito." />
+    <meta
+      property="og:description"
+      content="Todos os dias às 6h30, uma mensagem curta no WhatsApp: uma ideia boa, em português (com inglês quando ajuda) e uma ação pequena para o dia."
+    />
+    <meta property="og:locale" content="pt_BR" />
+    <link rel="icon" href="data:," />
+    <title>Um post por dia para evoluir — Mensagens diárias no WhatsApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f8f6;
+        --surface: #ffffff;
+        --surface-2: #eef3ee;
+        --ink: #14201a;
+        --muted: #46564c;
+        --line: #d9e2da;
+        --accent: #0b6e3f;
+        --accent-hover: #095c34;
+        --accent-ink: #ffffff;
+        --amber: #c97b12;
+        --bubble: #e7f6ec;
+        --shadow: 0 18px 44px rgba(20, 44, 30, 0.12);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c1410;
+          --surface: #141f18;
+          --surface-2: #1a2920;
+          --ink: #edf4ee;
+          --muted: #a9bcb0;
+          --line: #27392e;
+          --accent: #128a4c;
+          --accent-hover: #17a35a;
+          --amber: #e8a13a;
+          --bubble: #173d28;
+          --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      ::selection { background: var(--accent); color: #fff; }
+
+      .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -60px;
+        z-index: 20;
+        background: var(--ink);
+        color: var(--bg);
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+      .skip-link:focus { top: 12px; }
+
+      a { color: var(--accent); }
+      :focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .wrap {
+        width: min(1080px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 44px 0 56px;
+      }
+      .hero::before {
+        /* Fine dot grid, fading out — quiet texture, no glow blobs. */
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(var(--line) 1px, transparent 1.4px);
+        background-size: 26px 26px;
+        -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 72%);
+        mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), transparent 72%);
+        pointer-events: none;
+      }
+      .hero-grid {
+        position: relative;
+        display: grid;
+        gap: 40px;
+        align-items: center;
+      }
+      @media (min-width: 880px) {
+        .hero { padding: 72px 0 80px; }
+        .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 56px; }
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 18px;
+        margin: 0 0 22px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .meta-line .sun { color: var(--amber); flex: none; }
+      .meta-line span { display: inline-flex; align-items: center; gap: 7px; }
+      .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
+
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2.35rem, 6.4vw, 3.9rem);
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        margin: 0 0 20px;
+        text-wrap: balance;
+      }
+      h1 .nofeed { color: var(--accent); white-space: nowrap; }
+      .lede {
+        font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+        color: var(--muted);
+        margin: 0 0 30px;
+        max-width: 34rem;
+      }
+      .lede strong { color: var(--ink); font-weight: 600; }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px 22px;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        min-height: 56px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(11, 110, 63, 0.28);
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+      .cta:hover { background: var(--accent-hover); }
+      .cta:active { transform: translateY(1px); }
+      .cta svg { flex: none; }
+      .cta-secondary {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 8px 4px;
+        font-weight: 600;
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 2px solid var(--line);
+      }
+      .cta-secondary:hover { border-bottom-color: var(--accent); }
+
+      .proof {
+        margin: 34px 0 0;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-size: 1.22rem;
+        color: var(--ink);
+      }
+      .next-msg {
+        margin: 8px 0 0;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .next-msg strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Message preview ---------- */
+      .preview { margin: 0; }
+      .phone {
+        max-width: 380px;
+        margin-inline: auto;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .phone-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      .avatar {
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--accent);
+        color: #fff;
+      }
+      .phone-head .who { font-weight: 700; line-height: 1.25; }
+      .phone-head .when { font-size: 0.86rem; color: var(--muted); line-height: 1.3; }
+      .chat {
+        padding: 20px 16px 22px;
+        background:
+          radial-gradient(var(--line) 1px, transparent 1.4px) 0 0 / 22px 22px,
+          var(--bg);
+      }
+      .bubble {
+        background: var(--bubble);
+        border-radius: 6px 18px 18px 18px;
+        padding: 16px 18px 14px;
+        font-size: 0.97rem;
+        line-height: 1.55;
+        box-shadow: 0 2px 8px rgba(20, 44, 30, 0.08);
+      }
+      .bubble p { margin: 0 0 11px; }
+      .bubble p:last-child { margin-bottom: 0; }
+      .bubble .day {
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+      .bubble .title { font-weight: 700; font-size: 1.02rem; }
+      .bubble .ask {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-size: 1.08rem;
+      }
+      .bubble .source { font-size: 0.9rem; color: var(--muted); }
+      .bubble .stamp {
+        text-align: right;
+        font-size: 0.78rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .preview figcaption {
+        text-align: center;
+        margin-top: 16px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 56px 0; }
+      @media (min-width: 880px) { section { padding: 76px 0; } }
+      .section-head { max-width: 40rem; margin-bottom: 34px; }
+      h2 {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(1.8rem, 4.4vw, 2.5rem);
+        line-height: 1.15;
+        margin: 0 0 12px;
+        text-wrap: balance;
+      }
+      .section-head p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+      /* Pillars */
+      .pillars {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+      .pillar {
+        display: grid;
+        grid-template-columns: 3rem 1fr;
+        gap: 6px 16px;
+        padding: 20px 6px;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+      @media (min-width: 760px) {
+        .pillar { grid-template-columns: 3.5rem 17rem 1fr auto; gap: 8px 24px; padding: 22px 10px; }
+      }
+      .pillar .num {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--amber);
+      }
+      .pillar h3 { margin: 0; font-size: 1.12rem; font-weight: 700; }
+      .pillar p { margin: 0; color: var(--muted); grid-column: 2; }
+      @media (min-width: 760px) { .pillar p { grid-column: auto; } }
+      .pillar .today-badge {
+        display: none;
+        grid-column: 2;
+        justify-self: start;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--accent);
+        background: var(--bubble);
+        border: 1px solid var(--line);
+        padding: 3px 11px;
+        border-radius: 999px;
+      }
+      @media (min-width: 760px) { .pillar .today-badge { grid-column: auto; } }
+      .pillar.is-today { background: var(--surface); }
+      .pillar.is-today .today-badge { display: inline-block; }
+
+      /* How it works */
+      .how { background: var(--surface); border-block: 1px solid var(--line); }
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 28px;
+      }
+      @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 36px; } }
+      .step .step-num {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 2rem;
+        font-weight: 600;
+        color: var(--accent);
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+      .step h3 { margin: 0 0 8px; font-size: 1.12rem; }
+      .step p { margin: 0; color: var(--muted); }
+
+      .promises {
+        list-style: none;
+        margin: 44px 0 0;
+        padding: 26px 0 0;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 14px 36px;
+      }
+      @media (min-width: 760px) { .promises { grid-template-columns: 1fr 1fr; } }
+      .promises li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        color: var(--muted);
+      }
+      .promises li strong { color: var(--ink); font-weight: 600; }
+      .promises svg { flex: none; margin-top: 3px; color: var(--accent); }
+
+      /* FAQ */
+      .faq { max-width: 46rem; }
+      details {
+        border-bottom: 1px solid var(--line);
+      }
+      details:first-of-type { border-top: 1px solid var(--line); }
+      summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        min-height: 56px;
+        padding: 14px 4px;
+        font-weight: 600;
+        font-size: 1.05rem;
+      }
+      summary::-webkit-details-marker { display: none; }
+      summary .chev {
+        flex: none;
+        color: var(--accent);
+        transition: transform 0.18s ease;
+      }
+      details[open] summary .chev { transform: rotate(180deg); }
+      details .answer { margin: 0; padding: 0 4px 20px; color: var(--muted); max-width: 40rem; }
+
+      /* Final CTA */
+      .final {
+        text-align: center;
+        padding-bottom: 72px;
+      }
+      .final .sunrise { color: var(--amber); margin-bottom: 18px; }
+      .final h2 { max-width: 32rem; margin-inline: auto; }
+      .final p { color: var(--muted); max-width: 30rem; margin: 0 auto 30px; }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0 40px;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+        justify-content: space-between;
+      }
+      footer p { margin: 0; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <main id="conteudo">
+      <!-- ===================== HERO ===================== -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="meta-line">
+              <span>
+                <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1" />
+                  <path d="M7 17a5 5 0 0 1 10 0" />
+                  <path d="M3 21h18M3 17h2M19 17h2" />
+                </svg>
+                Todos os dias às 6h30
+              </span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span>No WhatsApp</span>
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span>2 minutos de leitura</span>
+            </p>
+
+            <h1>Um post por dia para evoluir. <span class="nofeed">Sem feed.</span> Sem scroll infinito.</h1>
+
+            <p class="lede">
+              Você salva posts querendo um dia ser, fazer ou conquistar aquilo — e nunca volta pra ler.
+              Aqui é o contrário: <strong>uma mensagem curta por dia</strong>, escolhida a dedo em um dos
+              seis pilares do seu desenvolvimento, com a ideia central e <strong>uma ação pequena</strong>
+              para o dia. Em português, com inglês quando ajuda.
+            </p>
+
+            <div class="cta-row">
+              <a
+                class="cta"
+                href="https://chat.whatsapp.com/CIE1uapAO7dHo2GIRdKSDl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/>
+                </svg>
+                Entrar no grupo no WhatsApp
+              </a>
+              <a class="cta-secondary" href="#mensagem">Ver como é a mensagem</a>
+            </div>
+            <p class="proof">“Feito por quem salvava posts e nunca lia.”</p>
+            <p class="next-msg" id="next-msg"></p>
+          </div>
+
+          <!-- Prévia real: mensagem do Dia 1 -->
+          <figure class="preview" id="mensagem">
+            <div class="phone" role="img" aria-label="Exemplo de mensagem diária no WhatsApp, do Dia 1: pilar intelectual, sobre pensar por conta própria, de Paul Graham, com uma ação de um minuto.">
+              <div class="phone-head">
+                <span class="avatar" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1" />
+                    <path d="M7 17a5 5 0 0 1 10 0" />
+                    <path d="M3 21h18" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="who">Exemplo de mensagem</span><br />
+                  <span class="when">Dia 1 · às 6h30</span>
+                </span>
+              </div>
+              <div class="chat" aria-hidden="true">
+                <div class="bubble">
+                  <p class="day">Dia 1 — Intelectual</p>
+                  <p class="title">Pensar por conta própria — Paul Graham</p>
+                  <p>
+                    A ideia: pensar de forma independente tem 3 partes — cuidar da verdade,
+                    resistir a que te digam o que pensar e manter a curiosidade.
+                  </p>
+                  <p class="ask">A pergunta pra guardar: “isso é verdade mesmo?”</p>
+                  <p>
+                    <strong>Ação de hoje (1 minuto):</strong> escolha uma opinião que você ouviu
+                    esta semana e escreva, numa frase, a sua própria conclusão.
+                  </p>
+                  <p class="source">Fonte completa, com crédito e link para o original.</p>
+                  <p>Responde 👍 se serviu — e me diz: amanhã você prefere emocional/social ou financeiro?</p>
+                  <p class="stamp">6h30</p>
+                </div>
+              </div>
+            </div>
+            <figcaption>Exemplo do Dia 1. É isso: uma mensagem, uma ideia, uma ação. Nada além.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ===================== PILARES ===================== -->
+      <section aria-labelledby="pilares-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="pilares-titulo">Seis pilares, um por dia</h2>
+            <p>
+              Os temas giram em rotação: em seis dias, você passa por todos.
+              Sem escolher entre mil assuntos — a curadoria escolhe, você só lê e age.
+            </p>
+          </div>
+          <ol class="pillars" id="pillars">
+            <li class="pillar" data-pillar="0">
+              <span class="num" aria-hidden="true">1</span>
+              <h3>Intelectual</h3>
+              <p>Pensar melhor, questionar e tirar as suas próprias conclusões.</p>
+              <span class="today-badge">Pilar de hoje</span>
+            </li>
+            <li class="pillar" data-pillar="1">
+              <span class="num" aria-hidden="true">2</span>
+              <h3>Emocional e social</h3>
+              <p>Escutar, comunicar e se relacionar com mais maturidade.</p>
+              <span class="today-badge">Pilar de hoje</span>
+            </li>
+            <li class="pillar" data-pillar="2">
+              <span class="num" aria-hidden="true">3</span>
+              <h3>Empreendedor e criativo</h3>
+              <p>Enxergar problemas, criar e construir coisas que geram valor.</p>
+              <span class="today-badge">Pilar de hoje</span>
+            </li>
+            <li class="pillar" data-pillar="3">
+              <span class="num" aria-hidden="true">4</span>
+              <h3>Financeiro</h3>
+              <p>Dinheiro com consciência: ganhar, guardar e decidir melhor.</p>
+              <span class="today-badge">Pilar de hoje</span>
+            </li>
+            <li class="pillar" data-pillar="4">
+              <span class="num" aria-hidden="true">5</span>
+              <h3>Cultural e experiências</h3>
+              <p>Línguas, história, lugares e outras formas de viver.</p>
+              <span class="today-badge">Pilar de hoje</span>
+            </li>
+            <li class="pillar" data-pillar="5">
+              <span class="num" aria-hidden="true">6</span>
+              <h3>Pessoal e disciplina</h3>
+              <p>Constância, saúde, organização e responsabilidade.</p>
+              <span class="today-badge">Pilar de hoje</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== COMO FUNCIONA ===================== -->
+      <section class="how" aria-labelledby="como-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="como-titulo">Como funciona</h2>
+            <p>Sem app novo, sem cadastro longo, sem cara de curso. Três passos e acabou.</p>
+          </div>
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <h3>Entre no grupo</h3>
+              <p>Um toque e você está dentro, no WhatsApp que você já usa o dia todo. Nada para baixar ou instalar.</p>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <h3>Às 6h30 chega a mensagem</h3>
+              <p>Um conteúdo curto do pilar do dia: a ideia central, tradução ou comentário em português e inglês quando ajuda, e a fonte original.</p>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <h3>Leia e faça uma coisa</h3>
+              <p>Dois minutos de leitura e uma ação pequena para o dia. No fim, uma pergunta rápida ajuda a ajustar os próximos temas ao seu perfil.</p>
+            </li>
+          </ol>
+
+          <ul class="promises">
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Uma mensagem por dia.</strong> Sem spam, sem enxurrada, sem notificações o dia inteiro.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Sem questionário pra entrar.</strong> Seu perfil se constrói nas respostas ao fim de cada mensagem.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Curadoria com crédito.</strong> Resumo original, autor citado e link para a fonte — nada de republicar conteúdo alheio.</span>
+            </li>
+            <li>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span><strong>Sem compromisso.</strong> Se não servir, sair do grupo é um toque. Sem pegadinha.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== FAQ ===================== -->
+      <section aria-labelledby="faq-titulo">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="faq-titulo">Perguntas rápidas</h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>
+                Preciso baixar algum aplicativo?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p class="answer">Não. As mensagens chegam no WhatsApp, no grupo de mensagens diárias. Você entra com um toque e lê onde já está.</p>
+            </details>
+            <details>
+              <summary>
+                Que horas a mensagem chega?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p class="answer">Todos os dias às 6h30 — cedo o bastante para começar o dia com a ideia na cabeça, sem competir com o resto das notificações.</p>
+            </details>
+            <details>
+              <summary>
+                É em português ou em inglês?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p class="answer">O foco é português e inglês. Quando a fonte é em inglês (ou outra língua), a mensagem traz tradução e comentário em português — você aprende a ideia e, de quebra, um pouco da língua.</p>
+            </details>
+            <details>
+              <summary>
+                Quanto tempo leva para ler?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p class="answer">Cerca de 2 minutos, mais 1 minuto para a ação do dia. É uma mensagem só — não uma lista de links para salvar e esquecer.</p>
+            </details>
+            <details>
+              <summary>
+                E se eu não gostar?
+                <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <p class="answer">É só sair do grupo, a qualquer momento. A ideia é que a mensagem mereça o seu dia — se um dia não merecer, você não fica preso a nada.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CTA FINAL ===================== -->
+      <section class="final" aria-labelledby="final-titulo">
+        <div class="wrap">
+          <svg class="sunrise" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1" />
+            <path d="M7 17a5 5 0 0 1 10 0" />
+            <path d="M3 21h18M3 17h2M19 17h2" />
+          </svg>
+          <h2 id="final-titulo">Amanhã, às 6h30, uma ideia boa em vez de mais um scroll.</h2>
+          <p>Entre no grupo e receba a próxima mensagem. Um post por dia para evoluir — sem feed, sem scroll infinito.</p>
+          <a
+            class="cta"
+            href="https://chat.whatsapp.com/CIE1uapAO7dHo2GIRdKSDl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/>
+            </svg>
+            Entrar no grupo no WhatsApp
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <p>Um post por dia para evoluir. Sem feed. Sem scroll infinito.</p>
+        <p>Curadoria com crédito e link para a fonte original.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        /* Pilar de hoje: a rotação começou em 30/12/2026 com o pilar
+           intelectual (índice 0) e avança um por dia. */
+        var pillarNames = [
+          "intelectual",
+          "emocional e social",
+          "empreendedor e criativo",
+          "financeiro",
+          "cultural e experiências",
+          "pessoal e disciplina"
+        ];
+        var start = new Date(2026, 11, 30); /* 30 dez 2026, horário local */
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var days = Math.floor((today - start) / 86400000);
+        var todayIndex = ((days % 6) + 6) % 6;
+        var todayEl = document.querySelector('[data-pillar="' + todayIndex + '"]');
+        if (todayEl) todayEl.classList.add("is-today");
+
+        /* Próxima mensagem: hoje ou amanhã às 6h30, horário local. */
+        function renderNext() {
+          var el = document.getElementById("next-msg");
+          if (!el) return;
+          var n = new Date();
+          var next = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 6, 30, 0, 0);
+          var label = "hoje";
+          if (n >= next) {
+            next.setDate(next.getDate() + 1);
+            label = "amanhã";
+          }
+          var diffMs = next - n;
+          var hours = Math.floor(diffMs / 3600000);
+          var minutes = Math.floor((diffMs % 3600000) / 60000);
+          var remaining =
+            hours > 0
+              ? "em " + hours + "h" + (minutes > 0 ? " " + minutes + "min" : "")
+              : "em " + Math.max(minutes, 1) + "min";
+          /* O pilar da próxima mensagem: se ela é hoje, é o de hoje;
+             se é amanhã, é o seguinte na rotação. */
+          var nextIndex = label === "hoje" ? todayIndex : (todayIndex + 1) % 6;
+          el.innerHTML =
+            "Próxima mensagem: <strong>" + label + " às 6h30</strong> (" + remaining +
+            ") · pilar " + pillarNames[nextIndex] + ".";
+        }
+        renderNext();
+        window.setInterval(renderNext, 60000);
+      })();
+    </script>
+  </body>
+</html>
